@@ -15,8 +15,16 @@ const run = (command, args) => {
   if (result.error || result.status !== 0) throw result.error ?? Error(command + ' failed');
 };
 try {
-  run('git', ['clone', '--quiet', '--depth', '1', '--branch', 'v1.0.0',
-    'https://github.com/TiMoNavi/copilot-workflow-kits.git', temp]);
+  const repo = 'https://github.com/TiMoNavi/copilot-workflow-kits.git';
+  const gitOptions = [];
+  if (process.platform === 'win32' && !process.env.HTTPS_PROXY && !process.env.ALL_PROXY &&
+      !process.env.NO_PROXY && spawnSync('git',['config','--get-urlmatch','http.proxy',repo]).status === 1) {
+    const query = "$u=[uri]'https://github.com'; $p=[Net.WebRequest]::GetSystemWebProxy().GetProxy($u); if($p -and $p.Host -ne $u.Host){$p.AbsoluteUri}";
+    const result = spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',query],{encoding:'utf8'});
+    const proxy = result.stdout?.trim();
+    if (result.status === 0 && proxy && /^https?:\/\//i.test(proxy)) gitOptions.push('-c','http.proxy='+proxy);
+  }
+  run('git', [...gitOptions, 'clone', '--quiet', '--depth', '1', '--branch', 'v1.0.1', repo, temp]);
   run(process.execPath, [path.join(temp, 'scripts/deploy.mjs'), project]);
 } catch (error) {
   console.error(error.message);

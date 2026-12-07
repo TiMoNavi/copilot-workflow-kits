@@ -4,7 +4,7 @@
 
 ## 第一次使用
 
-1. 下载 [kit-install.zip](https://github.com/TiMoNavi/copilot-workflow-kits/releases/download/v1.0.0/kit-install.zip)，将包中的 `kit-install` 文件夹解压到用户目录的 `.copilot/skills/`。确认最终路径是 `~/.copilot/skills/kit-install/SKILL.md`。使用 WSL、容器或 SSH 时，入口和运行时放在运行 Copilot 工具的对应环境。
+1. 下载 [kit-install.zip](https://github.com/TiMoNavi/copilot-workflow-kits/releases/download/v1.0.1/kit-install.zip)，将包中的 `kit-install` 文件夹解压到用户目录的 `.copilot/skills/`。确认最终路径是 `~/.copilot/skills/kit-install/SKILL.md`。使用 WSL、容器或 SSH 时，入口和运行时放在运行 Copilot 工具的对应环境。
 2. 在 VS Code 打开业务项目根目录，在 Copilot Chat 的 Agent 模式输入 `/kit-install frontend`。多根工作区可以在指令后指定目标项目。必要时运行 `Developer: Reload Window` 刷新技能发现。
 3. 在 `MCP: List Servers` 中启动 Playwright 服务，并处理 VS Code 的信任提示。若项目已经配置了可识别的 Playwright MCP，会显示复用的服务名。
 4. 直接描述业务需求，例如“给订单详情增加退款入口，按后端权限和状态规则实现，在浏览器验证刷新后的结果”。后端分仓时，可将其加入同一工作区。

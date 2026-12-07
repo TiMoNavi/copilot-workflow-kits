@@ -67,6 +67,6 @@ try {
   for (const f of created.reverse()) fs.unlinkSync(f);
   throw error;
 } finally { if (tmp && fs.existsSync(tmp)) fs.unlinkSync(tmp); }
-console.log('Frontend kit v1.0.0: ' + root + '\nNew files: ' + planned.length +
+console.log('Frontend kit v1.0.1: ' + root + '\nNew files: ' + planned.length +
   '\nMCP: ' + (existing ? 'using existing ' + existing[0] : 'registered ' + serverId) +
   '\nVS Code: MCP: List Servers -> select server -> Start.');
